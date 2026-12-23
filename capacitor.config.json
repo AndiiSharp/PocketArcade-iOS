@@ -1,0 +1,8 @@
+{
+  "appId": "de.lumvero.pocketarcade",
+  "appName": "PocketArcade",
+  "webDir": "www",
+  "backgroundColor": "#0A0B1E",
+  "ios": { "contentInset": "never", "backgroundColor": "#0A0B1E", "scrollEnabled": false, "webContentsDebuggingEnabled": false },
+  "plugins": { "SplashScreen": { "launchAutoHide": true, "launchShowDuration": 400, "launchFadeOutDuration": 250, "backgroundColor": "#0A0B1E", "showSpinner": false } }
+}
