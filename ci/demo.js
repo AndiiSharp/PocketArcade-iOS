@@ -55,8 +55,8 @@
   D.go(async () => {
     const fail = []; let frames = 0;
     for (const x of PA.GAMES) { start(x.id, 1); await wait(320); const c = document.querySelector('.game .stage'), b = document.querySelector('.game .gbody'); if (!b || b.clientHeight < 200 || !b.children.length || (c && !c.width)) fail.push(x.id); quit(); }
-    await D.play('orbit', 4000); const orbit = g()?.peek?.score || 0; const t0 = performance.now(); await new Promise((r) => { const l = () => (performance.now() - t0 > 1000 ? r() : (frames++, requestAnimationFrame(l))); l(); }); quit(); PA.go('profile');
-    return { ok: !fail.length && PA.GAMES.length === 36 && orbit > 0, games: PA.GAMES.length, fail, orbit, fps: frames, ios: PA.platform };
+    start('orbit', 1); await wait(250); const bot = BOT.orbit(); let steps = 0; while (steps < 3600 && !(g()?.peek?.score > 0) && g() && !g().over) { g().step(1 / 60); bot(); if (++steps % 60 === 0) await wait(0); } const orbit = g()?.peek?.score || 0; const t0 = performance.now(); await new Promise((r) => { const l = () => (performance.now() - t0 > 1000 ? r() : (frames++, requestAnimationFrame(l))); l(); }); quit(); PA.go('profile');
+    return { ok: !fail.length && PA.GAMES.length === 36 && orbit > 0, games: PA.GAMES.length, fail, orbit, steps, fps: frames, ios: PA.platform };
   }, async () => {
     await wait(900); await D.scroll(620, 1300); await D.scroll(-620, 700);
     await D.play('orbit', 5200, 1); quit();
